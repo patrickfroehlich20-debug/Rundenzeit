@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rundenzeit 0.10 | Eigenständige Windows-Anwendung für Python ab 3.9."""
+"""Rundenzeit 0.11 | Eigenständige Windows-Anwendung für Python ab 3.9."""
 import sys, os, traceback
 from pathlib import Path
 from datetime import datetime
@@ -22,7 +22,7 @@ def failed():
     if os.name=='nt':
         try:
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None,message,'Rundenzeit 0.10 - Startfehler',0x40010)
+            ctypes.windll.user32.MessageBoxW(None,message,'Rundenzeit 0.11 - Startfehler',0x40010)
         except Exception: pass
     sys.exit(1)
 
@@ -30,7 +30,7 @@ if __name__=='__main__':
     LOG=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'Rundenzeit'/'Start07.txt'
     try:
         LOG.parent.mkdir(parents=True,exist_ok=True)
-        LOG.write_text('Rundenzeit 0.10    '+str(datetime.now())+'\n',encoding='utf-8')
+        LOG.write_text('Rundenzeit 0.11    '+str(datetime.now())+'\n',encoding='utf-8')
     except OSError:
         LOG=Path(os.environ.get('TEMP','.'))/'Rundenzeit-Start07.txt'
     log_step('Python '+sys.version.split()[0])
@@ -357,7 +357,7 @@ def button(parent,txt,fn,primary=False):
     w.pack(fill='x',pady=3)
     return w
 
-APP_VERSION='0.10'
+APP_VERSION='0.11'
 UPDATE_FORMAT='Rundenzeit-Windows-1'
 
 REPOSITORY='patrickfroehlich20-debug/Rundenzeit'
@@ -365,17 +365,38 @@ RAW_ROOT='https://raw.githubusercontent.com/'+REPOSITORY+'/'
 
 def github_bytes(resource,limit):
     import urllib.request
-    url=RAW_ROOT+resource
-    req=urllib.request.Request(url,headers={'User-Agent':'Rundenzeit/'+APP_VERSION})
+    ref,filename=resource.split('/',1)
+    if resource!='main/update.json' and not (re.fullmatch('[a-f0-9]{40}',ref) and filename=='Rundenzeit.py'):
+        raise ValueError('Unbekannte Updatedatei')
+    api='https://api.github.com/repos/'+REPOSITORY+'/contents/'+filename+'?ref='+ref
+    raw=RAW_ROOT+resource
+    if ref=='main':
+        raw+='?check='+str(time.time_ns())
     class DirectOnly(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args,**kwargs):
             return None
-    with urllib.request.build_opener(DirectOnly()).open(req,timeout=8) as response:
-        if response.status!=200 or response.geturl()!=url:
-            raise ValueError('Unerwartete GitHub-Antwort')
-        data=response.read(limit+1)
-    if not data or len(data)>limit: raise ValueError('Ungültige Dateigröße')
-    return data
+    errors=[]
+    for url in (raw,api):
+        try:
+            headers={'User-Agent':'Rundenzeit/'+APP_VERSION,'Cache-Control':'no-cache'}
+            if url==api: headers['Accept']='application/vnd.github.raw+json'
+            req=urllib.request.Request(url,headers=headers)
+            with urllib.request.build_opener(DirectOnly()).open(req,timeout=7) as response:
+                if response.status!=200 or response.geturl()!=url:
+                    raise ValueError('Unerwartete GitHub-Antwort')
+                data=response.read(limit+1)
+            if not data or len(data)>limit: raise ValueError('Ungültige Dateigröße')
+            if filename=='update.json':
+                import json
+                parsed=json.loads(data)
+                if not isinstance(parsed,dict) or 'version' not in parsed:
+                    raise ValueError('Versionsdatei fehlt')
+            elif data.lstrip().startswith(b'<'):
+                raise ValueError('Webseite statt Programmdatei empfangen')
+            return data
+        except (OSError,ValueError) as exc:
+            errors.append(('GitHub API' if url==api else 'GitHub Raw')+' – '+str(exc)[:155])
+    raise OSError('\n'.join(errors))
 
 def latest():
     import json
@@ -658,8 +679,8 @@ class App:
         self.bar=None
         self.busy=False
         self.available=None
-        self.update_text='Nach Updates suchen'
-        root.title('Rundenzeit 0.10')
+        self.update_text='Update suchen und installieren'
+        root.title('Rundenzeit 0.11')
         self.icon_folder=Path(path).parent
         if os.name=='nt':
             try:
@@ -674,7 +695,7 @@ class App:
         self.box.pack(fill='both',expand=True)
         self.select()
         root.after(650,self.poll)
-        if os.name=="nt": root.after(1200,self.check_online)
+        if os.name=="nt": root.after(1200,self.check_online,False)
         if os.name=='nt': root.after(400,self.watch)
         if '--leise' in sys.argv: root.withdraw()
 
@@ -802,52 +823,67 @@ class App:
         widget.configure(text=text,state='disabled' if self.busy else 'normal',
                          bg=GREEN if self.available else CARD,fg=BG if self.available else INK)
 
-    def check_online(self):
+    def check_online(self,install=True):
         import threading,queue
         if self.busy or self.demo or self.paused: return
-        target=self.available
+        self.installing=install
         self.busy=True
-        self.update_text='Lade Update …' if target else 'Prüfe GitHub …'
+        self.update_text='Prüfe GitHub …'
         self.update_control()
+        control=getattr(self,'online',None)
         results=queue.Queue()
         def work():
             try:
-                results.put((fetch_program(target) if target else latest(),None))
+                info=latest()
+                data=None
+                if install and info:
+                    results.put(('progress',info,None))
+                    data=fetch_program(info)
+                results.put(('done',info,data))
             except Exception as exc:
-                results.put((None,str(exc)))
+                results.put(('error',str(exc),None))
         def complete():
             if results.empty():
                 self.root.after(150,complete)
                 return
-            result,error=results.get()
+            state,info,data=results.get()
+            if state=='progress':
+                self.update_text='Lade und prüfe Version '+info['version']+' …'
+                self.update_control()
+                self.root.after(100,complete)
+                return
             self.busy=False
-            self.update_text='Erneut nach Updates suchen'
-            if error:
-                self.available=None
-                self.update_text='Prüfung fehlgeschlagen · Erneut prüfen'
-                log_step('GitHub: '+error)
-                if target and self.online.winfo_exists():
-                    messagebox.showerror('Update nicht installiert',error,parent=self.root)
-            elif target:
-                # The driver may already have started a run while downloading.
-                if self.online.winfo_exists() and not self.run and not self.waiting and not self.demo:
+            self.available=None
+            self.update_text='Update suchen und installieren'
+            safe=(control is not None and control is getattr(self,'online',None)
+                  and control.winfo_exists() and not self.run and not self.waiting and not self.demo)
+            if state=='error':
+                self.update_text='Fehler · Update erneut versuchen'
+                log_step('GitHub: '+info)
+                if install and safe:
+                    messagebox.showerror('Update nicht installiert',info+'\n\nAlternativ „ZIP installieren“ verwenden.',parent=self.root)
+            elif info:
+                self.available=info
+                if install and safe:
                     try:
-                        replace_program(Path(__file__).resolve(),result)
+                        replace_program(Path(__file__).resolve(),data)
                     except OSError as exc:
                         messagebox.showerror('Update nicht installiert',str(exc),parent=self.root)
                     else:
+                        log_step('Update auf '+info['version']+' installiert')
                         self.restart_update=True
                         self.root.destroy()
                         return
             else:
-                self.available=result
-                self.update_text='v'+APP_VERSION+' aktuell · Erneut prüfen'
+                self.update_text='v'+APP_VERSION+' aktuell · Update suchen und installieren'
+                if install and safe:
+                    messagebox.showinfo('Rundenzeit','Du verwendest die aktuelle Version '+APP_VERSION+'.',parent=self.root)
             self.update_control()
         threading.Thread(target=work,daemon=True).start()
         self.root.after(150,complete)
 
     def install_update(self):
-        if getattr(self,"busy",False) is True and self.available: return
+        if getattr(self,"busy",False) is True and self.installing: return
         from tkinter import filedialog
         downloads=Path.home()/'Downloads'
         path=filedialog.askopenfilename(parent=self.root,title='Rundenzeit-Update auswählen',
@@ -1209,7 +1245,7 @@ def single_instance(k,user):
             break
     user.MessageBoxW(None,'Eine ältere Version läuft oder Rundenzeit startet gerade. '
                      'Alte Version über das Menü beenden und Start.cmd erneut öffnen.',
-                     'Rundenzeit 0.10',0x40040)
+                     'Rundenzeit 0.11',0x40040)
     return None
 
 def main():
@@ -1246,7 +1282,7 @@ def main():
             log_step(''.join(traceback.format_exception(kind,value,tb)))
         if not getattr(app,'reported',False):
             app.reported=True
-            messagebox.showerror('Rundenzeit 0.10',str(value)+'\nBitte Diagnose.cmd verwenden.',parent=root)
+            messagebox.showerror('Rundenzeit 0.11',str(value)+'\nBitte Diagnose.cmd verwenden.',parent=root)
     root.report_callback_exception=report
     root.mainloop()
     if getattr(app,'restart_update',False):
@@ -1255,7 +1291,8 @@ def main():
         if event:
             k.CloseHandle(ctypes.c_void_p(event))
             k.CloseHandle(ctypes.c_void_p(k.rz_mutex))
-        os.execl(sys.executable,sys.executable,str(Path(__file__).resolve()))
+        import subprocess
+        subprocess.Popen([sys.executable,str(Path(__file__).resolve())],creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
 
 
 if __name__=='__main__':
