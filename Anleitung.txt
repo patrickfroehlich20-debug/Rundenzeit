@@ -1,0 +1,144 @@
+RUNDENZEIT   /   Windows 10 und 11   /   Testversion 0.9
+
+1. Alte Version beenden. Ist „Mit Windows starten“ aktiv, vorher in der
+   alten App ausschalten und danach in der neuen wieder aktivieren.
+2. ZIP vollständig in einen neuen Ordner entpacken. Start.cmd öffnen.
+   Das Konsolenfenster beim Fahren minimieren. Schließen beendet die App.
+   Die Datenbank und die Rangliste bleiben erhalten.
+3. Alternativ die einzelne Datei Rundenzeit.py mit Python öffnen.
+   Sie enthält die gesamte App und benötigt nur Python ab 3.9 mit Tcl/Tk
+   und SQLite. Bei einer Dateizuordnung zu einem Editor „Öffnen mit“
+   und Python auswählen oder im Ordner im Terminal py -3 Rundenzeit.py
+   eingeben. Keine zusätzlichen Pakete erforderlich.
+4. Bei einem Fehler Diagnose.cmd öffnen. Dieser Weg ist unabhängig vom
+   App-Start und öffnet einen Textbericht im Editor.
+   Bericht über Windows-Taste + R und %TEMP%\Rundenzeit-Diagnose.txt
+   öffnen. Vor dem Teilen bei Bedarf den Windows-Benutzernamen in Pfaden
+   schwärzen. Es wird nichts automatisch übermittelt.
+5. Das Protokoll des letzten Starts ist auch direkt zu finden unter
+   %LOCALAPPDATA%\Rundenzeit\Start07.txt
+   Protokoll von Version 0.5, falls vorhanden
+   %LOCALAPPDATA%\Rundenzeit\Start.log
+
+ONLINE-UPDATES AB VERSION 0.9
+Die App fragt beim Start im Hintergrund die öffentliche Versionsdatei auf
+GitHub ab. In der Fahrerauswahl kann die Suche erneut gestartet werden.
+Ein Klick auf „Jetzt auf … aktualisieren“ lädt den Programmcode aus dem
+angegebenen Stand von patrickfroehlich20-debug/Rundenzeit. Die App prüft
+SHA-256, Dateiformat und Version, sichert die bisherige Datei als
+Rundenzeit.py.bak und startet neu. Beginnt während des Downloads eine
+Fahrt, wird die Installation abgebrochen. Ohne Internet bleibt die App
+nutzbar. Die Anfrage enthält keine Fahrernamen und keine Rundenzeiten.
+Die Prüfsumme kommt aus demselben Projekt und ist keine unabhängige
+Signatur. Nur Updates aus einem vertrauenswürdigen Projekt installieren.
+„ZIP installieren“ bleibt als lokale Alternative verfügbar.
+Für eine Rückkehr die App schließen, die neue Datei umbenennen und
+bei der Sicherung die Endung .bak entfernen.
+
+WERTUNG   /   FÜNF VERSUCHE
+• Jeder abgeschlossene Versuch in iRacing verbraucht eine Runde, auch im
+  Practice. Steigt der Incident-Zähler während einer Runde, ist der Versuch
+  ungültig. Mehrere Incidents in derselben Runde kosten zusammen einen Versuch.
+  Eine bereits laufende Runde beim Fahrerwechsel wird weiterhin übersprungen.
+• Rot in der Leiste kennzeichnet eine aktuell oder zuletzt ungültige Runde.
+  „Alle Runden“ zeigt nur gewertete Zeiten mit der ursprünglichen
+  Rundennummer. Der Abstand unter „Bestzeiten“ ist in Sekunden
+  relativ zum schnellsten Fahrer der ausgewählten Kombination angegeben.
+• Ohne gültige Runde wird keine Bestzeit eingetragen. Ältere Ergebnisse bleiben
+  erhalten. Alte Runden enthalten keine Incident-Daten zur nachträglichen Prüfung.
+  Nach dem Update bitte die neue Version verwenden. Ältere Versionen verstehen
+  die neuen Einträge für ungültige Versuche nicht.
+• Der persönliche iRacing-Zähler hat Vorrang, ersatzweise dient der Fahrer-
+  oder Teamzähler. Fehlen die Daten oder springt der Zähler zurück, erscheint
+  „Prüfung fehlt“. Unprüfbare Versuche werden nicht gewertet.
+  0x-Kontakte ohne Zähleranstieg sind nicht erkennbar. Verspätete Meldungen
+  kurz nach der Ziellinie können der nächsten Runde zugeordnet werden.
+  Die Incident-Prüfung gilt für iRacing, auch im Training.
+• Test ohne Spiel über „Overlay 01 testen“. Einmal „Testrunde fahren“, dann
+  „Testrunde mit Incident“ und drei normale Testrunden anklicken. Ergebnis
+  5/5 mit vier gültigen Zeiten. Die Liste zeigt die Runden 1, 3, 4 und 5.
+
+OVERLAY 01 UND VERBINDUNG
+• Im Fenster „Rundenzeit 0.9“ auf „Overlay 01 testen • ohne Spiel“ klicken.
+  Die schmale Leiste erscheint oben mittig auf dem Hauptbildschirm.
+  Zum Testen „Testrunde fahren“, anschließend „Demo verlassen“ wählen.
+• Für die echte Fahrt den Namen auswählen und „Bestätigen • Overlay 01
+  aktivieren“ anklicken. Auch ohne Spieldaten erscheint die Leiste sofort.
+  Bei gelber Rundenzahl auf die Leiste klicken und die Meldung lesen.
+• Bei „iRacing-Speicher nicht gefunden“ zuerst eine echte Testfahrt laden.
+  Bleibt die Meldung, bei geschlossenem Simulator in der Datei app.ini
+  im iRacing-Ordner unter Dokumente nach irsdkEnableMem suchen. Der Wert
+  für die gemeinsame Telemetrie sollte 1 sein. Die App ändert nichts daran.
+• Bei einer anderen Meldung bitte den genauen Text und die Spielsituation
+  festhalten. Ist die Leiste am Desktop sichtbar, im Spiel aber verdeckt,
+  das Spiel im randlosen Fenstermodus testen.
+• Bei Rucklern dieselbe Testfahrt mit und ohne laufende App vergleichen.
+  Zum vollständigen Beenden in der Leiste „Rundenzeit beenden“ anklicken.
+  Das Schließen des Menüs allein beendet die App nicht.
+
+EINMAL EINRICHTEN
+1. ZIP vollständig entpacken und den Ordner an seinem endgültigen Ort lassen.
+2. Falls noch nicht vorhanden, Python 3.13 oder 3.14 (64 Bit) für Windows installieren.
+   https://www.python.org/downloads/windows/
+   Standardinstallation mit Tcl/Tk, Python Launcher und „Add python.exe to PATH“.
+   Keine zusätzlichen Python-Pakete nötig.
+3. Start.cmd doppelklicken. „Demo ausprobieren“ wählen, Demo-Fahrer
+   eingeben und bestätigen. Einmal „Testrunde fahren“ anklicken.
+   „Rangliste“ öffnen, Ford GT3 und Daytona auswählen und die erste Zeit
+   prüfen. Zum Vergleich sind weitere Kombinationen mit Beispieldaten
+   hinterlegt. Rangliste schließen und vier weitere Testrunden fahren.
+   Nach jeder Runde kurz warten, bis der Zähler steigt.
+   Erwartete Bestzeit 1:30,988. Rangliste schließen, Nutzer wechseln,
+   zweiten Namen eingeben, fünf weitere Runden testen.
+   Demo-Daten sind vom echten Betrieb getrennt und werden beim Verlassen gelöscht.
+4. Über „Nutzer wechseln“ zurück und „Demo verlassen“ anklicken.
+   Auf Wunsch „Mit Windows starten“ aktivieren. Dann läuft Rundenzeit ab
+   der nächsten Anmeldung zunächst unsichtbar und öffnet sich bei erkanntem
+   Spielstart oder beim ersten Empfang von Daten. Erneuter Doppelklick
+   auf Start.cmd holt das Fenster zurück. X beendet die App bis zum
+   manuellen Neustart oder zur nächsten Anmeldung mit aktivem Autostart.
+
+FAHREN
+• Nur ein Spiel gleichzeitig verwenden. Für das Overlay im Spiel am besten
+  randloses Fenster einstellen. Die schmale Leiste oben mittig zeigt Fahrer,
+  gespeicherte Runden und Bestzeit der aktuellen Serie. Zum Verschieben
+  die Leiste ziehen. Ein Klick öffnet oder schließt das Menü mit Rangliste,
+  Nutzerwechsel, neuer Serie und Beenden. In der Demo ist es schon offen.
+• iRacing oder Assetto Corsa (Originalspiel, kein Competizione oder EVO)
+  starten. Bei alternativen Launchern erscheint die Auswahl eventuell
+  erst beim Laden der Strecke. Fahrer möglichst in der Box bestätigen.
+• In iRacing muss die gemeinsame Telemetrie verfügbar sein. Das Programm
+  liest die lokale Schnittstelle. Es ändert keine Spieleinstellungen.
+• Pro Serie gibt es fünf Versuche. Nur die beste gültige Zeit zählt.
+  Eine schon begonnene Runde wird beim Wechsel anhand der laufenden
+  Rundenzeit und des Boxenstatus erkannt und möglichst übersprungen.
+  Bei Assetto Corsa zählt weiterhin eine positive Zeit des Spiels.
+  Dafür gibt es keine eigene Prüfung von Streckenverstößen.
+• Nach Runde 5 öffnet sich die Rangliste. Weitere Runden zählen erst ab
+  „Neue Serie“ oder „Nutzer wechseln“. Die schnellste Zeit je Fahrer
+  bleibt erhalten. Spiel, Strecke, Layout und Wagen trennen die Tabellen.
+  Für einen direkten Vergleich dieselbe Kombination verwenden.
+• Jede erkannte Wertungsrunde wird einzeln gespeichert. Auch nach nur
+  einer Runde kannst du die Fahrt beenden oder den Nutzer wechseln.
+  Vor dem Ausstieg prüfen, ob der Zähler gestiegen ist. Zeiten, die das
+  Spiel vor dem Schließen nicht mehr liefert, kann die App nicht erfassen.
+  Bei einer Datenpause färbt sich der Zähler nach drei Sekunden gelb.
+  Die Serie bleibt erhalten. Bei einem Sitzungswechsel oder zurückgesetztem
+  Rundenzähler den Fahrer erneut bestätigen. Bei einem neuen Fahrer bitte
+  immer „Nutzer wechseln“ anklicken.
+• In der Rangliste Spiel, Auto und Strecke mit Layout auswählen.
+  „Bestzeiten“ zeigt den schnellsten Eintrag pro Fahrer. „Alle Runden“
+  zeigt nur gewertete Zeiten mit Rundennummer und Datum der ersten
+  erfassten Runde der Serie. Namen der Fahrzeuge und Strecken können
+  interne Kürzel des Spiels sein. Demo und echte Daten sind getrennt.
+• Die Namen gelten lokal. Die App wechselt weder Steam- noch iRacing-Konten.
+
+DATEN UND FEHLERSUCHE
+Lokale Datei  %LOCALAPPDATA%\Rundenzeit\zeiten.sqlite
+Zum Sichern App schließen und Datei kopieren. Vor dem Verschieben oder
+Löschen der Anwendung den Autostart über das Häkchen ausschalten.
+Bei „Warte auf …“ eine aktive Fahrt statt eines Replays starten.
+Bei fehlendem Fenster Start.cmd erneut öffnen und Fenstermodus prüfen.
+Die Testversion wurde mit simulierten Daten geprüft. Vor einem Wettbewerb
+bitte eine komplette Serie mit der Zeitanzeige des jeweiligen Spiels
+vergleichen.
