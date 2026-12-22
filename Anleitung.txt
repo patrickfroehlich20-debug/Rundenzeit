@@ -1,4 +1,4 @@
-RUNDENZEIT   /   Windows 10 und 11   /   Testversion 0.9
+RUNDENZEIT   /   Windows 10 und 11   /   Testversion 0.10
 
 1. Alte Version beenden. Ist „Mit Windows starten“ aktiv, vorher in der
    alten App ausschalten und danach in der neuen wieder aktivieren.
@@ -19,6 +19,14 @@ RUNDENZEIT   /   Windows 10 und 11   /   Testversion 0.9
    %LOCALAPPDATA%\Rundenzeit\Start07.txt
    Protokoll von Version 0.5, falls vorhanden
    %LOCALAPPDATA%\Rundenzeit\Start.log
+
+DESKTOP-SYMBOL
+In der Fahrerauswahl „Desktop-Symbol erstellen“ anklicken. Windows legt
+„Rundenzeit“ mit dem Racing-Logo auf dem Desktop ab. Ein Doppelklick
+startet die App über pythonw.exe ohne Konsolenfenster. Der Ordner mit
+Rundenzeit.py und Python müssen weiterhin vorhanden sein. Nach einem
+Umzug des Programmordners die Verknüpfung erneut erstellen. Online-Updates
+ändern den Dateipfad nicht. Das Löschen der Verknüpfung entfernt keine Zeiten.
 
 ONLINE-UPDATES AB VERSION 0.9
 Die App fragt beim Start im Hintergrund die öffentliche Versionsdatei auf
@@ -59,7 +67,7 @@ WERTUNG   /   FÜNF VERSUCHE
   5/5 mit vier gültigen Zeiten. Die Liste zeigt die Runden 1, 3, 4 und 5.
 
 OVERLAY 01 UND VERBINDUNG
-• Im Fenster „Rundenzeit 0.9“ auf „Overlay 01 testen • ohne Spiel“ klicken.
+• Im Fenster „Rundenzeit 0.10“ auf „Overlay 01 testen • ohne Spiel“ klicken.
   Die schmale Leiste erscheint oben mittig auf dem Hauptbildschirm.
   Zum Testen „Testrunde fahren“, anschließend „Demo verlassen“ wählen.
 • Für die echte Fahrt den Namen auswählen und „Bestätigen • Overlay 01

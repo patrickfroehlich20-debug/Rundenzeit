@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rundenzeit 0.9 | Eigenständige Windows-Anwendung für Python ab 3.9."""
+"""Rundenzeit 0.10 | Eigenständige Windows-Anwendung für Python ab 3.9."""
 import sys, os, traceback
 from pathlib import Path
 from datetime import datetime
@@ -22,7 +22,7 @@ def failed():
     if os.name=='nt':
         try:
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None,message,'Rundenzeit 0.9 - Startfehler',0x40010)
+            ctypes.windll.user32.MessageBoxW(None,message,'Rundenzeit 0.10 - Startfehler',0x40010)
         except Exception: pass
     sys.exit(1)
 
@@ -30,7 +30,7 @@ if __name__=='__main__':
     LOG=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'Rundenzeit'/'Start07.txt'
     try:
         LOG.parent.mkdir(parents=True,exist_ok=True)
-        LOG.write_text('Rundenzeit 0.9    '+str(datetime.now())+'\n',encoding='utf-8')
+        LOG.write_text('Rundenzeit 0.10    '+str(datetime.now())+'\n',encoding='utf-8')
     except OSError:
         LOG=Path(os.environ.get('TEMP','.'))/'Rundenzeit-Start07.txt'
     log_step('Python '+sys.version.split()[0])
@@ -357,7 +357,7 @@ def button(parent,txt,fn,primary=False):
     w.pack(fill='x',pady=3)
     return w
 
-APP_VERSION='0.9'
+APP_VERSION='0.10'
 UPDATE_FORMAT='Rundenzeit-Windows-1'
 
 REPOSITORY='patrickfroehlich20-debug/Rundenzeit'
@@ -456,6 +456,196 @@ def switch_tab(index,buttons,panels,scale):
         if i==index: panel.grid(row=0,column=0,sticky='nsew')
         else: panel.grid_remove()
 
+ICON_DATA=b'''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
+'''
+
+def racing_icon(folder):
+    import base64,gzip
+    data=gzip.decompress(base64.b64decode(ICON_DATA))
+    icon=folder/'Rundenzeit-Racing.ico'
+    if not icon.is_file() or icon.read_bytes()!=data:
+        icon.write_bytes(data)
+    return icon
+
+def desktop_link(script,interpreter,icon):
+    import subprocess
+    pythonw=interpreter.with_name('pythonw.exe')
+    if not pythonw.is_file():
+        raise FileNotFoundError('pythonw.exe fehlt neben Python. Bitte die Python-Installation prüfen.')
+    ps=Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
+    args='"'+str(script)+'"'
+    env=dict(os.environ,RZ_EXE=str(pythonw),RZ_ARGS=args,RZ_FOLDER=str(script.parent),RZ_ICON=str(icon))
+    # Pass paths as data, including spaces, apostrophes and German umlauts.
+    command="""
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+$desktop=$ws.SpecialFolders.Item('Desktop')
+if (-not $desktop) { exit 3 }
+$link=Join-Path $desktop 'Rundenzeit.lnk'
+$marker='Rundenzeit Racing Desktop'
+if (Test-Path -LiteralPath $link) {
+    $old=$ws.CreateShortcut($link)
+    if ($old.Description -ne $marker) { exit 2 }
+}
+$sc=$ws.CreateShortcut($link)
+$sc.TargetPath=$env:RZ_EXE
+$sc.Arguments=$env:RZ_ARGS
+$sc.WorkingDirectory=$env:RZ_FOLDER
+$sc.IconLocation=$env:RZ_ICON+',0'
+$sc.Description=$marker
+$sc.WindowStyle=1
+$sc.Save()
+if (-not (Test-Path -LiteralPath $link)) { exit 4 }
+"""
+    result=subprocess.run([str(ps),'-NoLogo','-NoProfile','-NonInteractive','-Command',command],
+                          env=env,creationflags=subprocess.CREATE_NO_WINDOW,
+                          capture_output=True,timeout=15)
+    if result.returncode==2:
+        raise FileExistsError('Es gibt bereits eine andere Verknüpfung namens Rundenzeit. Bitte zuerst umbenennen.')
+    if result.returncode:
+        raise OSError('Windows konnte die Verknüpfung nicht erstellen. Bitte Desktop-Zugriff prüfen. Fehler '+str(result.returncode))
+
 class App:
     def __init__(self,root,path):
         self.root=root
@@ -469,7 +659,13 @@ class App:
         self.busy=False
         self.available=None
         self.update_text='Nach Updates suchen'
-        root.title('Rundenzeit 0.9')
+        root.title('Rundenzeit 0.10')
+        self.icon_folder=Path(path).parent
+        if os.name=='nt':
+            try:
+                root.iconbitmap(default=str(racing_icon(self.icon_folder)))
+            except (OSError,tk.TclError) as exc:
+                log_step('Symbol: '+str(exc))
         root.configure(bg=BG)
         root.attributes('-topmost',True)
         root.resizable(False,False)
@@ -579,6 +775,7 @@ class App:
         button(self.box,'Rangliste',self.ranking)
         button(self.box,'Demo verlassen' if self.demo else 'Demo ausprobieren',self.toggle)
         if os.name=='nt' and not self.demo:
+            button(self.box,'Desktop-Symbol erstellen',self.add_shortcut)
             self.online=button(self.box,self.update_text,self.check_online)
             self.update_control()
             button(self.box,'ZIP installieren   ·   v'+APP_VERSION,self.install_update)
@@ -586,6 +783,15 @@ class App:
             tk.Checkbutton(self.box,text='Mit Windows starten',variable=self.auto,command=self.autostart,
                            bg=BG,fg=DIM,selectcolor=CARD,activebackground=BG,activeforeground=INK).pack(anchor='w')
         if msg: label(self.box,msg,9,'#ffcb78',wraplength=300,justify='left')
+
+    def add_shortcut(self):
+        try:
+            desktop_link(Path(__file__).resolve(),Path(sys.executable),racing_icon(self.icon_folder))
+        except Exception as exc:
+            messagebox.showerror('Desktop-Symbol',str(exc),parent=self.root)
+            return
+        messagebox.showinfo('Rundenzeit','Die Verknüpfung „Rundenzeit“ liegt auf deinem Desktop. '
+            'Bitte den Programmordner an seinem jetzigen Ort lassen.',parent=self.root)
 
     def update_control(self):
         widget=getattr(self,'online',None)
@@ -1003,7 +1209,7 @@ def single_instance(k,user):
             break
     user.MessageBoxW(None,'Eine ältere Version läuft oder Rundenzeit startet gerade. '
                      'Alte Version über das Menü beenden und Start.cmd erneut öffnen.',
-                     'Rundenzeit 0.9',0x40040)
+                     'Rundenzeit 0.10',0x40040)
     return None
 
 def main():
@@ -1012,6 +1218,9 @@ def main():
         k=ctypes.WinDLL('kernel32',use_last_error=True)
         user=ctypes.windll.user32
         user.SetProcessDPIAware()
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Rundenzeit.Racing.Desktop')
+        except (AttributeError,OSError): pass
         event=single_instance(k,user)
         if not event:
             log_step('Rundenzeit bereits gestartet. Bestehendes Fenster angefordert.')
@@ -1037,7 +1246,7 @@ def main():
             log_step(''.join(traceback.format_exception(kind,value,tb)))
         if not getattr(app,'reported',False):
             app.reported=True
-            messagebox.showerror('Rundenzeit 0.9',str(value)+'\nBitte Diagnose.cmd verwenden.',parent=root)
+            messagebox.showerror('Rundenzeit 0.10',str(value)+'\nBitte Diagnose.cmd verwenden.',parent=root)
     root.report_callback_exception=report
     root.mainloop()
     if getattr(app,'restart_update',False):

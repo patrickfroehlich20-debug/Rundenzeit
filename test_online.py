@@ -5,14 +5,14 @@ import Rundenzeit as app
 
 class Online(unittest.TestCase):
     def setUp(self):
-        self.data=Path(app.__file__).read_bytes().replace(b"APP_VERSION='0.9'",b"APP_VERSION='0.10'")
-        self.manifest=dict(version='0.10',commit='a'*40,sha256=hashlib.sha256(self.data).hexdigest())
+        self.data=Path(app.__file__).read_bytes().replace(b"APP_VERSION='0.10'",b"APP_VERSION='0.11'")
+        self.manifest=dict(version='0.11',commit='a'*40,sha256=hashlib.sha256(self.data).hexdigest())
     def test_new(self):
         with patch.object(app,'github_bytes',side_effect=[json.dumps(self.manifest),self.data]) as get:
             self.assertEqual(app.fetch_program(app.latest()),self.data)
             self.assertEqual(get.call_args.args[0],'a'*40+'/Rundenzeit.py')
     def test_old(self):
-        for v in ['0.8','0.9']:
+        for v in ['0.9','0.10']:
             with patch.object(app,'github_bytes',return_value=json.dumps(dict(self.manifest,version=v))):
                 self.assertIsNone(app.latest())
     def test_corrupt(self):
